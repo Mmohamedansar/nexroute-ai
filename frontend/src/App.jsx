@@ -11,7 +11,11 @@ import {
 import L from "leaflet";
 import "./index.css";
 
-const API = "http://127.0.0.1:8000";
+
+const API =
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://127.0.0.1:8000";
+
 
 const vehicleIcon = new L.DivIcon({
   className: "",
@@ -103,9 +107,12 @@ export default function App() {
       return undefined;
     }
 
-    const socket = new WebSocket(
-      "ws://127.0.0.1:8000/ws/tracking/vehicles/",
-    );
+    
+const WS_BASE_URL = API.replace(/^http/, "ws");
+
+const socket = new WebSocket(
+  `${WS_BASE_URL}/ws/tracking/vehicles/`,
+);
 
     socket.onopen = () => setConnected(true);
     socket.onclose = () => setConnected(false);
