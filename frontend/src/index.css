@@ -1,0 +1,194 @@
+
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #e8edf5;
+  background: #0b1120;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border-bottom: 1px solid #263248;
+  background: #111a2b;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.brand span {
+  color: #4ade80;
+}
+
+.subtitle {
+  color: #9aa9bd;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.connection {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1440px;
+  padding: 26px;
+  margin: auto;
+}
+
+.page-title {
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.panel,
+.stat-card {
+  border: 1px solid #263248;
+  background: #111a2b;
+  border-radius: 14px;
+}
+
+.stat-card {
+  padding: 20px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #9aa9bd;
+}
+
+.stat-value {
+  font-size: 27px;
+  font-weight: 750;
+  margin-top: 12px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 18px;
+}
+
+.panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #263248;
+  font-weight: 700;
+}
+
+.map {
+  width: 100%;
+  height: 480px;
+  background: #182438;
+}
+
+.vehicle-list {
+  padding: 12px;
+}
+
+.vehicle-item {
+  padding: 16px 10px;
+  border-bottom: 1px solid #263248;
+}
+
+.vehicle-item:last-child {
+  border-bottom: 0;
+}
+
+.vehicle-name {
+  font-weight: 700;
+}
+
+.vehicle-detail {
+  color: #9aa9bd;
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-block;
+  font-size: 11px;
+  color: #4ade80;
+  background: #123525;
+  padding: 5px 8px;
+  border-radius: 20px;
+}
+
+.error {
+  color: #fca5a5;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.refresh-button {
+  padding: 9px 13px;
+  color: #e8edf5;
+  background: #23334b;
+  border: 1px solid #40516b;
+  border-radius: 8px;
+}
+
+@media (max-width: 800px) {
+  .topbar {
+    padding: 18px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map {
+    height: 380px;
+  }
+}
