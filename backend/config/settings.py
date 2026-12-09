@@ -165,10 +165,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
-# Trust HTTPS requests forwarded by Render
+vercel_url = os.environ.get("FRONTEND_URL")
+if vercel_url:
+    CORS_ALLOWED_ORIGINS.append(vercel_url.rstrip("/"))
+
+
+# Render HTTPS proxy configuration
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# Trusted origins for CSRF protection
+# Trusted origins for Django Admin and frontend
 CSRF_TRUSTED_ORIGINS = [
     "https://nexroute-ai-backend.onrender.com",
     "https://nexroute-ai.vercel.app",
@@ -176,9 +181,6 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
-vercel_url = os.environ.get("FRONTEND_URL")
-if vercel_url:
-    CORS_ALLOWED_ORIGINS.append(vercel_url.rstrip("/"))
 
 ASGI_APPLICATION = "config.asgi.application"
 
