@@ -165,6 +165,17 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
 ]
 
+# Trust HTTPS requests forwarded by Render
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Trusted origins for CSRF protection
+CSRF_TRUSTED_ORIGINS = [
+    "https://nexroute-ai-backend.onrender.com",
+    "https://nexroute-ai.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 vercel_url = os.environ.get("FRONTEND_URL")
 if vercel_url:
     CORS_ALLOWED_ORIGINS.append(vercel_url.rstrip("/"))
@@ -228,14 +239,5 @@ LOGGING = {
         },
     },
 }
-
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-
-CSRF_TRUSTED_ORIGINS = [
-    "https://nexroute-ai-backend.onrender.com",
-    "https://nexroute-ai.vercel.app",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
 
 
