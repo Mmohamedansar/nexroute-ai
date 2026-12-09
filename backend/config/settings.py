@@ -229,4 +229,13 @@ LOGGING = {
     },
 }
 
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://nexroute-ai-backend.onrender.com",
+    "https://nexroute-ai.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 
